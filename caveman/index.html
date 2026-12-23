@@ -11,7 +11,7 @@ var cv=document.getElementById('c'),ctx=cv.getContext('2d');
 var W=1280,H=720,S=1,DPR=1,PI=Math.PI,TAU=PI*2,sin=Math.sin,cos=Math.cos,rnd=Math.random,abs=Math.abs,min=Math.min,max=Math.max;
 function R(a,b){return a+rnd()*(b-a)}
 var groundY=625;
-function resize(){DPR=window.__lowRes?1:min(2,window.devicePixelRatio||1);var vw=innerWidth,vh=innerHeight;S=min(vw,vh)/720;W=vw/S;H=vh/S;cv.width=Math.round(vw*DPR);cv.height=Math.round(vh*DPR);cv.style.width=vw+'px';cv.style.height=vh+'px';groundY=H-95;makeScenery()}
+function resize(){DPR=(window.__lowRes||!window.PointerEvent)?1:min(2,window.devicePixelRatio||1);var vw=innerWidth,vh=innerHeight;S=min(vw,vh)/720;W=vw/S;H=vh/S;cv.width=Math.round(vw*DPR);cv.height=Math.round(vh*DPR);cv.style.width=vw+'px';cv.style.height=vh+'px';groundY=H-95;makeScenery()}
 /* ---------- audio ---------- */
 var AC=null,master=null,soundOn=true;
 function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination)}catch(e){}}
